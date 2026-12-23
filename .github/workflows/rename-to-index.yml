@@ -1,0 +1,23 @@
+name: Rename to index
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          if [ -f qk2-site-github.html ]; then
+            git config user.name "fabriceclin02-glitch"
+            git config user.email "fabriceclin02-glitch@users.noreply.github.com"
+            git mv qk2-site-github.html index.html
+            git commit -m "Rename qk2-site-github.html to index.html"
+            git push
+          fi
